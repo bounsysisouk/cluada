@@ -19,8 +19,8 @@
   de Mme Nadia Benali — un badge qui circule?
 - **Parking** (Q12) : ce sont les entrées parking de **M. Julien Weber** qui coïncident
   avec ces soirées.
-- **Vérification** (Q13) : Mme Benali quitte les lieux en fin d'après-midi ; son badge
-  réapparaît la nuit à la porte principale alors que M. Weber est au parking.
+- **Vérification** (Q13) : Mme Benali est en congé ; son badge
+  est utilisé la nuit pendant sa periode congé à la porte arriere alors que M. Weber est entre au parking quelque minute auparavant.
 
 ## Conclusion
 
@@ -40,4 +40,11 @@ Ce type de croisement (porte / parking / café) pour surveiller l'activité indi
 est contraire au principe de limitation des finalités (art. 5.1.b RGPD) dans un cadre
 réel. 
 **Exercice pédagogique uniquement.**
+
+## justificatif des cardinalites
+
+Un visiteur peut venir plusieur fois dans l'entreprise au fil du temps, il effectue donc 1 à n visites (1,n).
+A l'inverse, une visite specifique est toujours effectuée par un visiteur(1,1).
+De la meme manière un employé d'Adakor peut recevoir plusieur visites (0,n) ou n'en recevoir aucune s'il ne  recoit jamais personne.
+Mais une visite enregistrée est toujours associée à un employe/hote unique  
 

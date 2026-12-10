@@ -1,0 +1,8 @@
+/* SUPPRESSION DE LA TABLE VISITE (car elle depend des deux autres) */
+DROP TABLE IF EXISTS visite; 
+
+/* SUPPRESSION DE LA TABLE VISITEUR */
+DROP TABLE IF EXISTS visiteur;
+
+/* SUPPRESSION DU TYPE ENUM */
+DROP TABLE IF EXISTS motif_visite;

@@ -146,7 +146,7 @@ WHERE employe.nom = 'Benali' AND employe.prenom = 'Nadia'
   )
 ORDER BY badgeage.horodatage;
 
-/* 13 b. que faisait XXX en journée ces jours-là ? */
+/* 13 b. Mme Benali a t elle badger en journée ces jours-là ? */
 SELECT badgeage.horodatage, badgeage.porte, badgeage.sens
 FROM badgeage 
 JOIN employe ON employe.id = badgeage.employe_id
@@ -200,3 +200,24 @@ WHERE empl2.nom = 'Weber' AND empl2.prenom = 'Julien'
 
 ORDER BY horodatage;
 
+/* Interprétation : Mme Benali Nadia est en congé, mais son badge est utilisé la nuit à la porte arrière 
+quelque minute après  que Julien Martin entre au parking. 
+Conclusion factuelle : quelqu'un a utilisé la carte de Mme Benali N. Les traces ne disent pas pourquoi. */
+
+/* 14. Les visites avec le nom du/de la visiteur·se ET de l'employé·e qui reçoit */
+ SELECT visite.date_visite, visite.motif,
+       visiteur.nom AS visiteur_nom, visiteur.prenom AS visiteur_prenom, visiteur.societe,
+       employe.nom AS hote_nom, employe.prenom AS hote_prenom
+FROM visite
+JOIN visiteur  ON visiteur.id = visite.visiteur_id
+JOIN employe  ON employe.id = visite.employe_id
+ORDER BY visite.date_visite;
+
+
+/* 15.le nombre de visites reçues par employé·e. */
+
+SELECT employe.nom, employe.prenom, COUNT(visite.id) AS nb_visites
+FROM employe
+LEFT JOIN visite ON visite.employe_id = employe.id
+GROUP BY employe.id, employe.nom, employe.prenom
+ORDER BY nb_visites DESC, employe.nom;
